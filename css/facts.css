@@ -1,0 +1,30 @@
+.facts{background:var(--blue);color:var(--white)}
+.facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:clamp(36px,3.8vw,60px);text-align:center}
+.facts div{display:grid;justify-items:center;align-content:start;padding:4px 16px;cursor:default}
+.facts div+div{border-left:1px solid rgb(var(--white-rgb)/.3)}
+.facts dt{display:contents;font-size:.9375rem;font-weight:400;line-height:1.5;letter-spacing:.03em;text-transform:uppercase;text-wrap:balance}
+.facts dd{grid-row:2;margin:0 0 var(--space-3);font:500 clamp(2.5rem,1.5rem + 3vw,4.25rem)/1 var(--font-head);letter-spacing:-.03em}
+.facts .art{--pen:var(--white);--body:var(--blue);--soft:rgb(var(--white-rgb)/.2);--glow:rgb(var(--white-rgb)/.1)}
+.facts .icon{grid-row:1;width:clamp(76px,7vw,96px);margin-bottom:var(--space-3)}
+@media (prefers-reduced-motion:no-preference){
+  .facts .icon{transition:scale .3s ease-out}
+  .facts .art:hover .icon{scale:1.1}
+  .facts .art.on .front{animation:bob 2.4s 1s ease-in-out infinite}
+  .facts .art.on .side{animation:bob 2.4s 2.2s ease-in-out infinite}
+  .facts .art.on .level{animation:refill 3.4s 1s ease-in-out infinite}
+  .facts .art.on .beat{transform-origin:136px 110px;animation:beating 1.5s 1s ease-in-out infinite}
+  .facts .art.on .pulse path{animation:draw .45s ease-in-out backwards,trace 3s 1s ease-in-out infinite}
+  .facts .art.on .roof{animation:bob 2.8s 1s ease-in-out infinite}
+  .facts.away .art *{animation-play-state:paused!important}
+}
+@keyframes bob{50%{transform:translateY(-13px)}}
+@keyframes refill{0%,100%{clip-path:inset(0)}50%{clip-path:inset(85% 0 0)}}
+@keyframes beating{15%{transform:scale(1.11)}30%{transform:none}42%{transform:scale(1.07)}60%{transform:none}}
+@keyframes trace{0%{stroke-dasharray:1;stroke-dashoffset:1}45%,99%{stroke-dasharray:1;stroke-dashoffset:0}}
+@media (max-width:860px){
+  .facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts div{padding:var(--space-5) 12px}
+  .facts div:nth-child(3){border-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid rgb(var(--white-rgb)/.3)}
+}
+@media (max-width:640px){.facts dl{padding-block:var(--space-4)}.facts dt{font-size:var(--text-note)}}

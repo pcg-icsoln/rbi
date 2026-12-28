@@ -1,0 +1,20 @@
+.w-issues{padding-block:clamp(64px,8vw,128px)}
+.w-issues .wrap{display:grid;grid-template-columns:4fr 8fr;gap:clamp(32px,5vw,72px)}
+.w-issues h2{color:var(--blue);font-size:clamp(2.25rem,3.6vw,3.25rem);line-height:1.02;letter-spacing:-.025em;white-space:nowrap}
+.w-issues .btn{margin-top:var(--space-6)}
+.w-issues ul{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0}
+.w-issues li a{display:block;color:var(--ink);text-decoration:none}
+.issue-cover{position:relative;display:block;perspective:1600px}
+.issue-cover img{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--white)}
+.issue-cover img:first-child{position:absolute;inset:0;height:100%}
+.issue-cover img:last-child{position:relative;transform-origin:0 50%}
+.issue-name{display:block;margin-top:var(--space-4);font:500 1.25rem/1.25 var(--font-head)}
+.issue-name i{display:block;margin-bottom:2px;color:var(--text);font:400 var(--text-body)/1.4 var(--font-body)}
+.w-issues li a:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:var(--radius)}
+@media (prefers-reduced-motion:no-preference){
+  .issue-cover img:last-child{transition:transform .6s cubic-bezier(.3,.1,.2,1)}
+  @media (hover:hover){.w-issues li a:hover .issue-cover img:last-child{transform:rotateY(-24deg)}}
+}
+@media (max-width:1000px){.w-issues .wrap{grid-template-columns:1fr}}
+@media (max-width:860px){.w-issues ul{gap:14px}}
+@media (max-width:640px){.w-issues ul{grid-template-columns:1fr;gap:36px}}

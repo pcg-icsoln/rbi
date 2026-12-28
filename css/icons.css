@@ -1,0 +1,39 @@
+.art svg{display:block;width:100%;height:auto;overflow:visible}
+.art{--pen:var(--blue);--body:var(--white);--soft:var(--blue-pale);--glow:rgb(var(--gold-rgb)/.17)}
+.art svg{background:radial-gradient(closest-side,var(--glow),var(--glow) 25%,transparent)}
+.art path{fill:none;stroke:var(--pen);stroke-width:3.8;stroke-linejoin:round;stroke-linecap:round}
+.art .o{fill:var(--body)}.art .f{fill:var(--body);stroke:none}.art .a{fill:var(--gold)}.art .d{fill:var(--soft);stroke-width:3}.art .k{fill:var(--pen);stroke-width:1}
+.art .u{stroke-width:6}.art .p{stroke-width:4.6}.art .q{stroke-width:2;stroke-opacity:.6}
+.art .b{stroke:var(--gold);stroke-width:5}.art .s{stroke:var(--white);stroke-width:5}
+@media (prefers-reduced-motion:no-preference){
+  .js .art:not(.on) svg{visibility:hidden}
+  .art.on path{animation:draw .45s calc(var(--d,0s) + var(--late,0s)) ease-in-out backwards}
+  .art g:nth-child(2){--d:.05s}.art g:nth-child(3){--d:.1s}.art g:nth-child(4){--d:.15s}.art g:nth-child(5){--d:.18s}.art g:nth-child(6){--d:.21s}.art g:nth-child(n+7){--d:.24s}
+  .art g{transform-box:view-box}
+  .play .sun{animation:sunrise 1.4s ease-out}
+  .play .rays{transform-origin:120px 104px;animation:glow 1.6s ease-in-out}
+  .play .lens.rays{transform-origin:100px 98px}
+  .play .bulb{animation:lift 1.6s ease-in-out}
+  .play .can{transform-origin:76px 96px;animation:pour 1.6s ease-in-out}
+  .play .drop{animation:fall .55s .15s ease-in 2}.play .drop.b{animation-delay:.25s}.play .drop.c{animation-delay:.35s}
+  .play .plant{transform-origin:186px 204px;animation:grow 1.2s .15s ease-in-out}
+  .play .beat{transform-origin:136px 110px;animation:beat .8s ease-in-out 2}
+  .play .pulse path{animation:draw 1.4s ease-in-out}
+  .play .flag{transform-origin:112px 50px;animation:wave 1.6s ease-in-out}
+  .play .roof{animation:lift 1.2s ease-in-out}
+  .play .hands{transform-origin:120px 200px;animation:beat .8s ease-in-out 2}
+  .play .front,.play .pin{animation:lift 1.2s ease-in-out}
+  .play .join{animation:fit 1.3s ease-in-out}
+  .play .planet{transform-origin:120px 148px;animation:tilt 1.6s ease-in-out}
+}
+@keyframes draw{0%{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}55%{fill-opacity:0}99%{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes beat{20%{transform:scale(1.07)}40%{transform:none}55%{transform:scale(1.04)}75%{transform:none}}
+@keyframes glow{25%{transform:scale(.88);opacity:.15}55%{transform:scale(1.07);opacity:1}80%{transform:scale(.97)}}
+@keyframes sunrise{from{transform:translateY(44px)}}
+@keyframes lift{45%{transform:translateY(-8px)}}
+@keyframes wave{30%{transform:skewY(7deg)}65%{transform:skewY(-7deg)}}
+@keyframes pour{25%,70%{transform:rotate(9deg)}}
+@keyframes fall{45%{transform:translate(3px,18px);opacity:0}46%{transform:translate(-5px,-9px);opacity:0}}
+@keyframes grow{25%{transform:scale(.68)}75%{transform:scale(1.07)}}
+@keyframes fit{35%{transform:translateX(22px)}65%{transform:none}78%{transform:translateX(4px)}}
+@keyframes tilt{30%{transform:rotate(-8deg)}70%{transform:rotate(8deg)}}
